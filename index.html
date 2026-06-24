@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>a secret sunday quest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg-cream: #FFF8F0;
+      --bg-pink: #FFE3EC;
+      --primary: #F4C0D1;
+      --secondary: #D4537E;
+      --maroon: #6B2737;
+      --gold: #D4AF37;
+      --text: #3A2E2E;
+      --muted: #8A7268;
+      --parchment: #FDF6EC;
+      --shadow: rgba(58,46,46,0.1);
+    }
+
+    body {
+      font-family: 'Quicksand', 'Poppins', sans-serif;
+      background: linear-gradient(150deg, var(--bg-cream) 0%, var(--bg-pink) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', 'Cinzel Decorative', serif;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ── Floating Background Elements ── */
+    .bg-decor {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.3;
+    }
+
+    .coffee-bean {
+      width: 20px;
+      height: 14px;
+      background: var(--maroon);
+      border-radius: 50%;
+      position: relative;
+    }
+    .coffee-bean::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 70%;
+      height: 2px;
+      background: rgba(255,255,255,0.2);
+      transform: translate(-50%, -50%);
+      border-radius: 1px;
+    }
+
+    .sparkle {
+      width: 8px;
+      height: 8px;
+      background: var(--gold);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    .petal {
+      width: 16px;
+      height: 20px;
+      background: var(--primary);
+      border-radius: 50% 0 50% 0;
+      opacity: 0.4;
+    }
+
+    .bg-cat {
+      width: 36px;
+      opacity: 0.12;
+      pointer-events: none;
+    }
+    .bg-cat svg { width: 100%; height: auto; }
+
+    @keyframes float1 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(30px, -40px) rotate(90deg); }
+      50% { transform: translate(10px, -80px) rotate(180deg); }
+      75% { transform: translate(-20px, -40px) rotate(270deg); }
+    }
+    @keyframes float2 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(-25px, -30px) rotate(-90deg); }
+      50% { transform: translate(-5px, -70px) rotate(-180deg); }
+      75% { transform: translate(20px, -35px) rotate(-270deg); }
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .bg-decor.f1 { animation: float1 20s ease-in-out infinite; }
+    .bg-decor.f2 { animation: float2 25s ease-in-out infinite; }
+    .bg-decor.f3 { animation: float1 18s ease-in-out infinite reverse; }
+
+    #bg-coffee-1 { top: 10%; left: 5%; }
+    #bg-coffee-2 { top: 40%; right: 8%; animation-delay: -7s; }
+    #bg-coffee-3 { top: 70%; left: 3%; animation-delay: -12s; }
+    #bg-sparkle-1 { top: 15%; right: 15%; animation-delay: -2s; }
+    #bg-sparkle-2 { top: 55%; left: 10%; animation-delay: -5s; }
+    #bg-sparkle-3 { top: 80%; right: 12%; animation-delay: -9s; }
+    #bg-petal-1 { top: 25%; left: 8%; }
+    #bg-petal-2 { top: 60%; right: 5%; animation-delay: -15s; }
+    #bg-cat-1 { top: 8%; right: 6%; width: 32px; animation-delay: -4s; }
+    #bg-cat-2 { top: 50%; left: 4%; width: 40px; animation-delay: -11s; }
+    #bg-cat-3 { top: 78%; right: 10%; width: 28px; animation-delay: -18s; }
+
+    /* ── Lock Screen ── */
+    #lock-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(150deg, var(--bg-cream) 0%, var(--bg-pink) 100%);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    #lock-screen.hidden {
+      opacity: 0;
+      transform: scale(1.05);
+      pointer-events: none;
+    }
+
+    .lock-card {
+      background: var(--parchment);
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      padding: 40px 32px 36px;
+      max-width: 400px;
+      width: calc(100% - 40px);
+      text-align: center;
+      box-shadow: 0 8px 40px var(--shadow), inset 0 0 0 1px rgba(212,175,55,0.2);
+      position: relative;
+    }
+    .lock-card::before {
+      content: '';
+      position: absolute;
+      top: 8px; left: 8px; right: 8px; bottom: 8px;
+      border: 1px dashed var(--gold);
+      border-radius: 14px;
+      pointer-events: none;
+      opacity: 0.4;
+    }
+    .lock-card.shake {
+      animation: shake 0.5s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      10%, 50%, 90% { transform: translateX(-8px); }
+      30%, 70% { transform: translateX(8px); }
+    }
+
+    .lock-card h1 {
+      font-size: 1.5rem;
+      color: var(--maroon);
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+    .lock-card p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .lock-input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+    }
+    .lock-input-group input {
+      width: 100%;
+      padding: 14px 18px;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 1rem;
+      background: white;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .lock-input-group input:focus {
+      border-color: var(--secondary);
+    }
+    .lock-input-group input::placeholder {
+      color: var(--muted);
+      opacity: 0.7;
+    }
+
+    /* ── Wax Seal Button ── */
+    .seal-btn {
+      width: 90px;
+      height: 90px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.3s ease;
+      margin-top: 4px;
+    }
+    .seal-btn:hover { transform: scale(1.08); }
+    .seal-btn:active { transform: scale(0.95); }
+    .seal-btn svg { width: 100%; height: 100%; overflow: visible; }
+
+    .seal-ring { fill: var(--maroon); }
+    .seal-inner { fill: #7A3B4A; }
+    .seal-paw { fill: rgba(255,255,255,0.2); }
+
+    .lock-error {
+      font-size: 0.85rem;
+      color: var(--secondary);
+      min-height: 1.4em;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    /* ── Confetti ── */
+    #confetti-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 200;
+      overflow: hidden;
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      animation: confettiFall 3s ease-out forwards;
+    }
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translateY(0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translateY(100vh) rotate(720deg) scale(0.3); }
+    }
+
+    /* ── Main Content ── */
+    #main-content {
+      position: relative;
+      z-index: 1;
+      padding: 40px 0 60px;
+      display: none;
+    }
+    #main-content.visible { display: block; }
+
+    /* ── Ribbon Separator ── */
+    .ribbon {
+      text-align: center;
+      position: relative;
+      margin: 40px 0;
+    }
+    .ribbon::before, .ribbon::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: calc(50% - 80px);
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+    }
+    .ribbon::before { left: 0; }
+    .ribbon::after { right: 0; }
+    .ribbon-icon { display: inline-block; font-size: 1.4rem; }
+
+    /* ── Header ── */
+    .site-header {
+      text-align: center;
+      margin-bottom: 24px;
+      position: relative;
+    }
+    .site-header h1 {
+      font-size: 2rem;
+      color: var(--maroon);
+      line-height: 1.2;
+      margin-bottom: 4px;
+    }
+    .header-ribbon {
+      width: 180px;
+      height: 4px;
+      background: linear-gradient(to right, var(--primary), var(--gold), var(--primary));
+      border-radius: 2px;
+      margin: 8px auto 12px;
+      position: relative;
+    }
+    .header-ribbon::before, .header-ribbon::after {
+      content: '';
+      position: absolute;
+      top: -3px;
+      width: 10px; height: 10px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+    .header-ribbon::before { left: -5px; }
+    .header-ribbon::after { right: -5px; }
+
+    .site-header .sub {
+      font-size: 1rem;
+      color: var(--muted);
+      font-style: italic;
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* ── Countdown ── */
+    .countdown {
+      background: var(--parchment);
+      border: 1px solid var(--primary);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin: 20px 0 28px;
+      box-shadow: 0 2px 12px var(--shadow);
+    }
+    .countdown-item {
+      text-align: center;
+      min-width: 60px;
+    }
+    .countdown-item .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--secondary);
+      line-height: 1;
+    }
+    .countdown-item .label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .countdown-caption {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: -12px;
+      margin-bottom: 24px;
+    }
+
+    /* ── Heat Widget ── */
+    .heat-widget {
+      background: var(--parchment);
+      border: 1px solid var(--primary);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 28px;
+      box-shadow: 0 2px 12px var(--shadow);
+    }
+    .thermometer {
+      width: 30px;
+      height: 140px;
+      background: #EEE;
+      border-radius: 15px;
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 2px solid var(--text);
+    }
+    .thermo-fill {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      border-radius: 0 0 13px 13px;
+      transition: height 0.6s ease, background 0.6s ease;
+      height: 80%;
+    }
+    .thermo-fill.level-cool { background: linear-gradient(to top, #6BCB77, #96E6A1); height: 20%; }
+    .thermo-fill.level-warm { background: linear-gradient(to top, #FFD93D, #FFE66D); height: 50%; }
+    .thermo-fill.level-hot { background: linear-gradient(to top, #FF6B35, #FF8C42); height: 75%; }
+    .thermo-fill.level-melt { background: linear-gradient(to top, #E63946, #FF5A5F); height: 95%; }
+    .thermo-bulb {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--text);
+      position: absolute;
+      bottom: -38px;
+      left: -9px;
+      background: #EEE;
+      transition: background 0.6s ease;
+    }
+    .thermo-fill.level-cool + .thermo-bulb { background: #6BCB77; }
+    .thermo-fill.level-warm + .thermo-bulb { background: #FFD93D; }
+    .thermo-fill.level-hot + .thermo-bulb { background: #FF6B35; }
+    .thermo-fill.level-melt + .thermo-bulb { background: #E63946; }
+
+    .heat-cat { flex: 1; text-align: center; }
+    .heat-cat svg { width: 80px; height: 80px; }
+
+    .heat-cat .state-group { opacity: 0; transition: opacity 0.4s ease; }
+    .heat-cat.state-cool .state-cool { opacity: 1; }
+    .heat-cat.state-warm .state-warm { opacity: 1; }
+    .heat-cat.state-hot .state-hot { opacity: 1; }
+    .heat-cat.state-melt .state-melt { opacity: 1; }
+
+    .heat-cat .cat-base { opacity: 1; }
+    .heat-cat.state-melt .cat-base { opacity: 0; }
+
+    .heat-temp {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .heat-temp strong { color: var(--secondary); }
+
+    /* ── Timeline ── */
+    .timeline {
+      position: relative;
+      margin: 20px 0;
+    }
+    .timeline-track {
+      position: absolute;
+      left: 24px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      border-left: 2px dashed var(--primary);
+      z-index: 0;
+    }
+    .timeline-stop {
+      position: relative;
+      padding-left: 60px;
+      margin-bottom: 28px;
+    }
+    .timeline-stop:last-child { margin-bottom: 0; }
+
+    .timeline-dot {
+      position: absolute;
+      left: 12px;
+      top: 20px;
+      width: 26px;
+      height: 26px;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .timeline-dot svg { width: 100%; height: 100%; }
+
+    .timeline-card {
+      background: var(--parchment);
+      border: 1px solid var(--primary);
+      border-radius: 16px;
+      padding: 16px 18px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+    .timeline-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px var(--shadow);
+    }
+    .timeline-card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .timeline-card-header .icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      width: 36px;
+      text-align: center;
+    }
+    .timeline-card-header .info { flex: 1; }
+    .timeline-card-header .info h3 {
+      font-size: 0.95rem;
+      font-family: 'Quicksand', sans-serif;
+      font-weight: 700;
+      color: var(--maroon);
+    }
+    .timeline-card-header .info .time {
+      font-size: 0.8rem;
+      color: var(--secondary);
+      font-weight: 600;
+    }
+    .expand-icon {
+      font-size: 1.2rem;
+      color: var(--muted);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+      margin-top: 4px;
+    }
+    .timeline-card.expanded .expand-icon { transform: rotate(180deg); }
+
+    .timeline-details {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+    .timeline-card.expanded .timeline-details {
+      max-height: 300px;
+    }
+    .timeline-details-inner {
+      padding-top: 12px;
+      border-top: 1px dashed var(--primary);
+      margin-top: 10px;
+    }
+    .timeline-details-inner p {
+      font-size: 0.85rem;
+      color: var(--text);
+      line-height: 1.5;
+      margin-bottom: 10px;
+    }
+    .timeline-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 14px;
+      background: var(--secondary);
+      color: white;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+      font-family: 'Quicksand', sans-serif;
+    }
+    .map-link:hover { background: var(--maroon); }
+
+    .mood-btns {
+      display: flex;
+      gap: 4px;
+    }
+    .mood-btn {
+      width: 32px;
+      height: 32px;
+      border: 2px solid transparent;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+    .mood-btn:hover { border-color: var(--primary); background: rgba(244,192,209,0.2); }
+    .mood-btn.selected {
+      border-color: var(--secondary);
+      background: var(--primary);
+      transform: scale(1.15);
+    }
+
+    /* ── Checklist ── */
+    .checklist-section {
+      margin: 28px 0;
+    }
+    .checklist-section h2 {
+      text-align: center;
+      color: var(--maroon);
+      margin-bottom: 16px;
+    }
+
+    .checklist-grid {
+      background: var(--parchment);
+      border: 1px solid var(--primary);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: 0 2px 12px var(--shadow);
+    }
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(244,192,209,0.3);
+    }
+    .checklist-item:last-child { border-bottom: none; }
+    .checklist-item input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 22px;
+      height: 22px;
+      border: 2px solid var(--primary);
+      border-radius: 6px;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+    .checklist-item input[type="checkbox"]:checked {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+    .checklist-item input[type="checkbox"]:checked::after {
+      content: '\2713';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: white;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .checklist-item label {
+      font-size: 0.9rem;
+      cursor: pointer;
+      flex: 1;
+    }
+    .checklist-item.checked label {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .checklist-reward {
+      text-align: center;
+      padding: 20px;
+      margin-top: 16px;
+      background: linear-gradient(135deg, var(--primary), var(--gold));
+      border-radius: 16px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.5s ease;
+      pointer-events: none;
+    }
+    .checklist-reward.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .checklist-reward p {
+      color: var(--maroon);
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+    .checklist-reward .reward-cat { margin-top: 8px; }
+    .checklist-reward .reward-cat svg { width: 60px; height: 60px; }
+
+    /* ── Memory Capsule ── */
+    .memory-capsule {
+      margin: 28px 0;
+    }
+    .memory-capsule h2 {
+      text-align: center;
+      color: var(--maroon);
+      margin-bottom: 8px;
+    }
+    .memory-capsule .sub {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-bottom: 16px;
+    }
+    .memory-card {
+      background: var(--parchment);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      padding: 24px 20px;
+      box-shadow: 0 2px 12px var(--shadow);
+      position: relative;
+    }
+    .memory-card::before {
+      content: '';
+      position: absolute;
+      top: 6px; left: 6px; right: 6px; bottom: 6px;
+      border: 1px dashed var(--gold);
+      border-radius: 12px;
+      pointer-events: none;
+      opacity: 0.3;
+    }
+    .memory-card textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 12px;
+      border: 2px solid var(--primary);
+      border-radius: 12px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      background: white;
+      color: var(--text);
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+    .memory-card textarea:focus { border-color: var(--secondary); }
+    .memory-card textarea::placeholder { color: var(--muted); opacity: 0.7; }
+
+    .memory-photo-area {
+      margin-top: 12px;
+      position: relative;
+    }
+    .memory-photo-area input[type="file"] { display: none; }
+    .memory-photo-label {
+      display: inline-block;
+      padding: 8px 16px;
+      background: var(--primary);
+      color: var(--maroon);
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: 'Quicksand', sans-serif;
+    }
+    .memory-photo-label:hover { background: var(--secondary); color: white; }
+
+    .memory-photo-preview {
+      margin-top: 12px;
+      max-width: 100%;
+      border-radius: 12px;
+      overflow: hidden;
+      display: none;
+    }
+    .memory-photo-preview img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+    }
+    .memory-photo-preview.visible { display: block; }
+
+    .memory-save-btn {
+      margin-top: 12px;
+      padding: 10px 24px;
+      background: var(--secondary);
+      color: white;
+      border: none;
+      border-radius: 20px;
+      font-family: 'Quicksand', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .memory-save-btn:hover { background: var(--maroon); }
+
+    .memory-saved-note {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-style: italic;
+      min-height: 1.2em;
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      text-align: center;
+      padding: 32px 0 16px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    /* ── Cat Hover Doodle ── */
+    .cat-hover-area {
+      text-align: center;
+      margin: 20px 0;
+      position: relative;
+    }
+    @keyframes purr {
+      0%, 100% { transform: scale(1.08) translateY(0); }
+      25% { transform: scale(1.08) translateY(-1px) rotate(-0.5deg); }
+      75% { transform: scale(1.08) translateY(1px) rotate(0.5deg); }
+    }
+    @keyframes purrText {
+      0% { opacity: 1; transform: translateY(0) scale(0.5); }
+      100% { opacity: 0; transform: translateY(-50px) scale(1.2); }
+    }
+    .cat-hover-area .hover-cat {
+      display: inline-block;
+      cursor: default;
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+    .cat-hover-area .hover-cat svg { width: 80px; height: 65px; overflow: visible; }
+    .cat-hover-area .hover-cat:hover {
+      animation: purr 0.3s ease-in-out infinite;
+    }
+    .cat-hover-area .purr-bubble {
+      position: absolute;
+      font-size: 0.7rem;
+      color: var(--secondary);
+      font-weight: 700;
+      font-style: italic;
+      font-family: 'Quicksand', sans-serif;
+      pointer-events: none;
+      opacity: 0;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+    .cat-hover-area .hover-cat:hover .purr-bubble {
+      animation: purrText 1.2s ease-out forwards;
+    }
+    .cat-hover-area .hover-cat:hover .purr-bubble:nth-child(2) { animation-delay: 0.3s; }
+    .cat-hover-area .hover-cat:hover .purr-bubble:nth-child(3) { animation-delay: 0.6s; }
+    .cat-hover-area .hover-cat .ear {
+      transition: transform 0.3s ease;
+      transform-box: fill-box;
+      transform-origin: bottom center;
+    }
+    .cat-hover-area .hover-cat:hover .ear-left { transform: rotate(-18deg); }
+    .cat-hover-area .hover-cat:hover .ear-right { transform: rotate(18deg); }
+    .cat-hover-area .hover-cat .tail {
+      transition: transform 0.4s ease;
+      transform-origin: 4px 30px;
+    }
+    .cat-hover-area .hover-cat:hover .tail { transform: rotate(-25deg); }
+    .cat-hover-area .paw-tip {
+      position: absolute;
+      bottom: -2px;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      font-size: 1.4rem;
+    }
+    .cat-hover-area .hover-cat:hover ~ .paw-tip { opacity: 1; }
+    .cat-hover-area .caption {
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .site-header h1 { font-size: 1.5rem; }
+      .lock-card { padding: 28px 20px 28px; }
+      .lock-card h1 { font-size: 1.25rem; }
+      .countdown { gap: 8px; }
+      .countdown-item { min-width: 48px; }
+      .countdown-item .num { font-size: 1.4rem; }
+      .heat-widget { flex-direction: column; align-items: center; }
+      .thermometer { width: 24px; height: 100px; }
+      .thermo-bulb { width: 34px; height: 34px; bottom: -29px; left: -7px; }
+      .heat-cat svg { width: 60px; height: 60px; }
+      .timeline-stop { padding-left: 48px; }
+      .timeline-track { left: 18px; }
+      .timeline-dot { left: 6px; width: 22px; height: 22px; top: 18px; }
+      .timeline-card { padding: 12px 14px; }
+      .timeline-card-header .icon { font-size: 1.3rem; width: 30px; }
+      .timeline-card-header .info h3 { font-size: 0.85rem; }
+      .checklist-item label { font-size: 0.82rem; }
+      .memory-card { padding: 18px 16px; }
+      .seal-btn { width: 72px; height: 72px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── Floating Background Decor ── -->
+  <div class="bg-decor coffee-bean f1" id="bg-coffee-1"></div>
+  <div class="bg-decor coffee-bean f2" id="bg-coffee-2"></div>
+  <div class="bg-decor coffee-bean f3" id="bg-coffee-3"></div>
+  <div class="bg-decor sparkle f2" id="bg-sparkle-1"></div>
+  <div class="bg-decor sparkle f1" id="bg-sparkle-2"></div>
+  <div class="bg-decor sparkle f3" id="bg-sparkle-3"></div>
+  <div class="bg-decor petal f2" id="bg-petal-1"></div>
+  <div class="bg-decor petal f3" id="bg-petal-2"></div>
+  <div class="bg-decor bg-cat f1" id="bg-cat-1"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="30" rx="14" ry="10" fill="#3A2E2E"/><circle cx="20" cy="18" r="10" fill="#3A2E2E"/><polygon points="13,10 9,2 17,9" fill="#3A2E2E"/><polygon points="27,10 31,2 23,9" fill="#3A2E2E"/><path d="M6,28 Q2,24 8,28" fill="none" stroke="#3A2E2E" stroke-width="1.5" stroke-linecap="round"/><path d="M34,28 Q38,24 32,28" fill="none" stroke="#3A2E2E" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+  <div class="bg-decor bg-cat f2" id="bg-cat-2"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="30" rx="14" ry="10" fill="#3A2E2E"/><circle cx="20" cy="18" r="10" fill="#3A2E2E"/><polygon points="13,10 9,2 17,9" fill="#3A2E2E"/><polygon points="27,10 31,2 23,9" fill="#3A2E2E"/><path d="M6,28 Q2,24 8,28" fill="none" stroke="#3A2E2E" stroke-width="1.5" stroke-linecap="round"/><path d="M34,28 Q38,24 32,28" fill="none" stroke="#3A2E2E" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+  <div class="bg-decor bg-cat f3" id="bg-cat-3"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="30" rx="14" ry="10" fill="#3A2E2E"/><circle cx="20" cy="18" r="10" fill="#3A2E2E"/><polygon points="13,10 9,2 17,9" fill="#3A2E2E"/><polygon points="27,10 31,2 23,9" fill="#3A2E2E"/><path d="M6,28 Q2,24 8,28" fill="none" stroke="#3A2E2E" stroke-width="1.5" stroke-linecap="round"/><path d="M34,28 Q38,24 32,28" fill="none" stroke="#3A2E2E" stroke-width="1.5" stroke-linecap="round"/></svg></div>
+
+  <!-- ── Lock Screen ── -->
+  <div id="lock-screen">
+    <div class="lock-card" id="lock-card">
+      <h1>a secret sunday quest awaits</h1>
+      <p>speak the secret words to enter</p>
+      <div class="lock-input-group">
+        <input type="password" id="password-input" placeholder="whisper the password..." autocomplete="off" />
+        <button class="seal-btn" id="unlock-btn" aria-label="Unlock">
+          <svg viewBox="0 0 100 100">
+            <defs>
+              <radialGradient id="sealGrad" cx="50%" cy="40%" r="50%">
+                <stop offset="0%" stop-color="#7A3B4A" />
+                <stop offset="100%" stop-color="#6B2737" />
+              </radialGradient>
+            </defs>
+            <circle class="seal-ring" cx="50" cy="50" r="47" />
+            <circle class="seal-inner" cx="50" cy="50" r="40" fill="url(#sealGrad)" />
+            <circle cx="50" cy="50" r="37" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1" stroke-dasharray="3 3" />
+            <text x="50" y="30" text-anchor="middle" font-size="7" font-family="'Playfair Display',serif" fill="rgba(255,255,255,0.25)" font-style="italic">secret</text>
+            <text x="50" y="82" text-anchor="middle" font-size="7" font-family="'Playfair Display',serif" fill="rgba(255,255,255,0.25)" font-style="italic">sunday</text>
+            <g transform="translate(50,55)">
+              <path class="seal-paw" d="M-8,-4 C-8,-7 -5,-9 -3,-7 C-1,-5 -1,-2 -3,0 L-3,2 L3,2 L3,0 C1,-2 1,-5 3,-7 C5,-9 8,-7 8,-4 C8,-1 6,1 4,3 L-4,3 C-6,1 -8,-1 -8,-4Z" />
+              <circle class="seal-paw" cx="-6" cy="-6" r="2.5" />
+              <circle class="seal-paw" cx="6" cy="-6" r="2.5" />
+              <circle class="seal-paw" cx="0" cy="-7" r="2.5" />
+            </g>
+            <circle cx="50" cy="50" r="35" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="2" />
+          </svg>
+        </button>
+      </div>
+      <div class="lock-error" id="lock-error"></div>
+    </div>
+  </div>
+
+  <!-- ── Confetti Container ── -->
+  <div id="confetti-container"></div>
+
+  <!-- ── Main Content ── -->
+  <div id="main-content">
+    <div class="container">
+
+      <!-- ── Header ── -->
+      <header class="site-header">
+        <h1>Tanvi's perfect CP Sunday</h1>
+        <div class="header-ribbon"></div>
+        <p class="sub">Connaught Place edition &middot; temple, movie, coffee, kulfi</p>
+      </header>
+
+      <!-- ── Countdown ── -->
+      <div class="countdown" id="countdown">
+        <div class="countdown-item"><div class="num" id="cd-days">--</div><div class="label">Days</div></div>
+        <div class="countdown-item"><div class="num" id="cd-hours">--</div><div class="label">Hours</div></div>
+        <div class="countdown-item"><div class="num" id="cd-mins">--</div><div class="label">Mins</div></div>
+        <div class="countdown-item"><div class="num" id="cd-secs">--</div><div class="label">Secs</div></div>
+      </div>
+      <p class="countdown-caption" id="countdown-caption">counting down to the big day</p>
+
+      <!-- ── Heat Widget ── -->
+      <div class="heat-widget">
+        <div class="thermometer">
+          <div class="thermo-fill" id="thermo-fill"></div>
+          <div class="thermo-bulb" id="thermo-bulb"></div>
+        </div>
+        <div class="heat-cat" id="heat-cat">
+          <svg viewBox="0 0 80 60">
+            <defs>
+              <clipPath id="catClip"><circle cx="40" cy="35" r="16"/></clipPath>
+            </defs>
+
+            <!-- BASE CAT (visible unless melting) -->
+            <g class="cat-base">
+              <ellipse cx="40" cy="45" rx="28" ry="18" fill="#3A2E2E"/>
+              <circle cx="40" cy="35" r="16" fill="#3A2E2E"/>
+              <polygon points="28,22 22,10 32,20" fill="#3A2E2E"/>
+              <polygon points="52,22 58,10 48,20" fill="#3A2E2E"/>
+              <polygon points="29,21 24,12 33,20" fill="#5A4A4A"/>
+              <polygon points="51,21 56,12 47,20" fill="#5A4A4A"/>
+              <ellipse cx="40" cy="38" rx="2" ry="1.2" fill="#5A4A4A"/>
+              <line x1="24" y1="36" x2="14" y2="33" stroke="#5A4A4A" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
+              <line x1="24" y1="38" x2="13" y2="37" stroke="#5A4A4A" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
+              <line x1="56" y1="36" x2="66" y2="33" stroke="#5A4A4A" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
+              <line x1="56" y1="38" x2="67" y2="37" stroke="#5A4A4A" stroke-width="0.8" stroke-linecap="round" opacity="0.6"/>
+            </g>
+
+            <!-- EYES & MOUTH per state -->
+            <g class="state-group state-cool">
+              <path d="M30,32 Q33,30 36,32" fill="none" stroke="#3A2E2E" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M44,32 Q47,30 50,32" fill="none" stroke="#3A2E2E" stroke-width="1.5" stroke-linecap="round"/>
+              <path d="M36,42 Q40,44 44,42" fill="none" stroke="#3A2E2E" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <g class="state-group state-warm">
+              <circle cx="34" cy="33" r="3" fill="#3A2E2E"/>
+              <circle cx="46" cy="33" r="3" fill="#3A2E2E"/>
+              <circle cx="34" cy="32.5" r="1" fill="white"/>
+              <circle cx="46" cy="32.5" r="1" fill="white"/>
+              <path d="M36,42 Q40,45 44,42" fill="none" stroke="#3A2E2E" stroke-width="1.5" stroke-linecap="round"/>
+            </g>
+            <g class="state-group state-hot">
+              <circle cx="34" cy="33" r="3.5" fill="#3A2E2E"/>
+              <circle cx="46" cy="33" r="3.5" fill="#3A2E2E"/>
+              <circle cx="34" cy="32" r="1.2" fill="white"/>
+              <circle cx="46" cy="32" r="1.2" fill="white"/>
+              <path d="M35,43 Q40,47 45,43" fill="none" stroke="#3A2E2E" stroke-width="1.5" stroke-linecap="round"/>
+              <ellipse cx="40" cy="44" rx="3" ry="2.5" fill="#F4A0B0"/>
+              <ellipse cx="52" cy="24" rx="2" ry="3" fill="#96D4F8" opacity="0.6"/>
+              <ellipse cx="56" cy="28" rx="1.5" ry="2.5" fill="#96D4F8" opacity="0.4"/>
+            </g>
+            <g class="state-group state-melt">
+              <ellipse cx="40" cy="32" rx="14" ry="12" fill="#3A2E2E" opacity="0.7"/>
+              <ellipse cx="40" cy="48" rx="22" ry="14" fill="#3A2E2E" opacity="0.5"/>
+              <polygon points="28,22 24,14 32,20" fill="#3A2E2E"/>
+              <polygon points="52,22 56,14 48,20" fill="#3A2E2E"/>
+              <text x="34" y="34" font-size="14" fill="#3A2E2E" opacity="0.5">X</text>
+              <text x="44" y="34" font-size="14" fill="#3A2E2E" opacity="0.5">X</text>
+              <path d="M35,40 Q40,42 45,40" fill="none" stroke="#3A2E2E" stroke-width="1.5" stroke-linecap="round" opacity="0.6"/>
+              <ellipse cx="40" cy="42" rx="3" ry="4" fill="#F4A0B0" opacity="0.6"/>
+              <ellipse cx="52" cy="24" rx="2.5" ry="3.5" fill="#96D4F8" opacity="0.7"/>
+              <ellipse cx="56" cy="28" rx="2" ry="3" fill="#96D4F8" opacity="0.5"/>
+              <ellipse cx="48" cy="20" rx="1.5" ry="2.5" fill="#96D4F8" opacity="0.4"/>
+            </g>
+          </svg>
+          <div class="heat-temp" id="heat-temp">today's forecast: <strong>41°C</strong> &mdash; hydrate or die-drate</div>
+        </div>
+      </div>
+
+      <!-- ── Ribbon ── -->
+      <div class="ribbon"><span class="ribbon-icon">&#9829;</span></div>
+
+      <!-- ── Timeline ── -->
+      <div class="timeline" id="timeline">
+        <div class="timeline-track"></div>
+        <div id="timeline-stops"></div>
+      </div>
+
+      <!-- ── Cat Hover Doodle ── -->
+      <div class="cat-hover-area">
+        <div class="hover-cat">
+          <span class="purr-bubble">purr</span>
+          <span class="purr-bubble">r r r</span>
+          <span class="purr-bubble">&#x2661;</span>
+          <svg viewBox="0 0 80 60">
+            <path class="tail" d="M12,32 Q-8,15 10,4" fill="none" stroke="#3A2E2E" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="42" cy="44" rx="26" ry="14" fill="#3A2E2E"/>
+            <circle cx="42" cy="32" r="15" fill="#3A2E2E"/>
+            <polygon class="ear ear-left" points="31,18 25,5 35,16" fill="#3A2E2E"/>
+            <polygon class="ear ear-right" points="53,18 59,5 49,16" fill="#3A2E2E"/>
+            <polygon points="32,17 27,8 36,16" fill="#5A4A4A"/>
+            <polygon points="52,17 57,8 48,16" fill="#5A4A4A"/>
+            <circle cx="36" cy="30" r="2.5" fill="#5A4A4A"/>
+            <circle cx="48" cy="30" r="2.5" fill="#5A4A4A"/>
+            <circle cx="36" cy="29.5" r="1.2" fill="white"/>
+            <circle cx="48" cy="29.5" r="1.2" fill="white"/>
+            <ellipse cx="42" cy="35" rx="1.5" ry="0.8" fill="#5A4A4A"/>
+            <path d="M38,38 Q42,41 46,38" fill="none" stroke="#5A4A4A" stroke-width="1.2" stroke-linecap="round"/>
+            <line x1="50" y1="32" x2="60" y2="29" stroke="#5A4A4A" stroke-width="0.6" stroke-linecap="round" opacity="0.5"/>
+            <line x1="34" y1="32" x2="24" y2="29" stroke="#5A4A4A" stroke-width="0.6" stroke-linecap="round" opacity="0.5"/>
+          </svg>
+        </div>
+        <div class="paw-tip">&#x1F43E;</div>
+        <p class="caption">psst &middot; pet the cat</p>
+      </div>
+
+      <!-- ── Ribbon ── -->
+      <div class="ribbon"><span class="ribbon-icon">&#9733;</span></div>
+
+      <!-- ── Packing Checklist ── -->
+      <div class="checklist-section">
+        <h2>&#127873; pack your bag</h2>
+        <div class="checklist-grid" id="checklist"></div>
+        <div class="checklist-reward" id="checklist-reward">
+          <p>&#127881; you're officially ready for anything!</p>
+          <div class="reward-cat">
+            <svg viewBox="0 0 60 50">
+              <ellipse cx="30" cy="38" rx="20" ry="12" fill="#3A2E2E"/>
+              <circle cx="30" cy="24" r="12" fill="#3A2E2E"/>
+              <polygon points="21,15 16,5 24,13" fill="#3A2E2E"/>
+              <polygon points="39,15 44,5 36,13" fill="#3A2E2E"/>
+              <circle cx="25" cy="22" r="2" fill="#5A4A4A"/>
+              <circle cx="35" cy="22" r="2" fill="#5A4A4A"/>
+              <circle cx="25" cy="21.5" r="0.8" fill="white"/>
+              <circle cx="35" cy="21.5" r="0.8" fill="white"/>
+              <ellipse cx="30" cy="27" rx="1.2" ry="0.6" fill="#5A4A4A"/>
+              <path d="M27,30 Q30,33 33,30" fill="none" stroke="#5A4A4A" stroke-width="1" stroke-linecap="round"/>
+              <path d="M4,38 Q15,28 20,38" fill="none" stroke="#3A2E2E" stroke-width="2" stroke-linecap="round"/>
+              <path d="M56,38 Q45,28 40,38" fill="none" stroke="#3A2E2E" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Ribbon ── -->
+      <div class="ribbon"><span class="ribbon-icon">&#10047;</span></div>
+
+      <!-- ── Memory Capsule ── -->
+      <div class="memory-capsule">
+        <h2>&#128366; the memory capsule</h2>
+        <p class="sub">how did it actually go?</p>
+        <div class="memory-card">
+          <textarea id="memory-note" placeholder="write something about the day... the best part, the funniest moment, what you'd do again..."></textarea>
+          <div class="memory-photo-area">
+            <label class="memory-photo-label" for="memory-photo">&#128247; pick a photo</label>
+            <input type="file" id="memory-photo" accept="image/*" />
+            <div class="memory-photo-preview" id="memory-photo-preview">
+              <img id="memory-photo-img" src="" alt="your memory photo" />
+            </div>
+          </div>
+          <button class="memory-save-btn" id="memory-save-btn">save to capsule</button>
+          <div class="memory-saved-note" id="memory-saved-note"></div>
+        </div>
+      </div>
+
+      <!-- ── Footer ── -->
+      <footer class="site-footer">
+        made with too much pink and too much caffeine
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    // ─── CONFIGURATION ────────────────────────────────────────────────────
+    const PASSWORD = 'cold coffee';
+    const DATE_TARGET = new Date('2026-06-28T11:00:00');
+    const TEMPERATURE = 41; // °C
+
+
+    // ─── ITINERARY DATA ──────────────────────────────────────────────────
+    const ITINERARY = [
+      {
+        time: '11:00 AM',
+        title: 'Gurdwara Bangla Sahib',
+        notes: 'Cover your head, carry socks for the marble, soak in the calm before the chaos of the day.',
+        mapQuery: 'Gurdwara Bangla Sahib Delhi',
+        icon: '\uD83D\uDD4A'
+      },
+      {
+        time: '1:00 PM',
+        title: 'Main Vaapas Aaunga, PVR Plaza, Connaught Place',
+        notes: 'Imtiaz Ali\'s Partition love story. Runtime 2h 46m — book ahead, Sunday shows fill up fast. Bring tissues.',
+        mapQuery: 'PVR Plaza Connaught Place Delhi',
+        icon: '\uD83C\uDFAC'
+      },
+      {
+        time: '4:00 PM',
+        title: 'Cha Bar, Connaught Place',
+        notes: 'Tucked inside Oxford Bookstore — chai, books, and the perfect cozy sprawl to decompress from the movie.',
+        mapQuery: 'Cha Bar Connaught Place Delhi',
+        icon: '\uD83C\uDF75'
+      },
+      {
+        time: '5:00 PM',
+        title: 'Cottage Cafe by La Polo',
+        notes: 'Whimsical cottage-core vibe right in CP. Desserts, coffee, and a quiet wind-down before heading home.',
+        mapQuery: 'Cottage Cafe by La Polo Connaught Place Delhi',
+        icon: '\uD83C\uDFE1'
+      },
+      {
+        time: '6:00 PM',
+        title: 'Kings Kulfi & Ice Cream',
+        notes: '5.0 rated, famous for kulfi-falooda. Obviously a must.',
+        mapQuery: 'Kings Kulfi Connaught Place Delhi',
+        icon: '\uD83C\uDF66'
+      }
+    ];
+
+    // ─── CHECKLIST ITEMS ────────────────────────────────────────────────
+    const CHECKLIST_ITEMS = [
+      'Water bottle',
+      'Sunscreen',
+      'Socks (for the gurdwara marble floor)',
+      'Dupatta / head cover',
+      'Comfortable shoes',
+      'Sunglasses',
+      'Tissues (for the movie, allegedly)',
+      'Phone charger / power bank',
+      'Metro card / smart card',
+      'Lip balm (AC dries everything out)',
+      'A bag big enough for all of the above'
+    ];
+
+    // ─── ELEMENTS ────────────────────────────────────────────────────────
+    const lockScreen = document.getElementById('lock-screen');
+    const lockCard = document.getElementById('lock-card');
+    const passwordInput = document.getElementById('password-input');
+    const unlockBtn = document.getElementById('unlock-btn');
+    const lockError = document.getElementById('lock-error');
+    const mainContent = document.getElementById('main-content');
+    const confettiContainer = document.getElementById('confetti-container');
+
+    // ─── PASSWORD GATE ──────────────────────────────────────────────────
+    function checkPassword() {
+      const input = passwordInput.value.trim().toLowerCase();
+      if (input === PASSWORD) {
+        lockError.textContent = '';
+        unlockSuccess();
+      } else {
+        lockCard.classList.remove('shake');
+        void lockCard.offsetWidth;
+        lockCard.classList.add('shake');
+        const messages = [
+          'not quite — try again, magician',
+          'hmm, nope. think sweeter.',
+          'cold... but not cold enough',
+          'almost! (just kidding, try again)',
+          'the seal rejects your offering'
+        ];
+        lockError.textContent = messages[Math.floor(Math.random() * messages.length)];
+        passwordInput.value = '';
+        passwordInput.focus();
+      }
+    }
+
+    function unlockSuccess() {
+      launchConfetti();
+      setTimeout(() => {
+        lockScreen.classList.add('hidden');
+        mainContent.classList.add('visible');
+        initCountdown();
+        initHeatWidget();
+        initTimeline();
+        initChecklist();
+        initMemoryCapsule();
+      }, 600);
+    }
+
+    passwordInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') checkPassword();
+    });
+    unlockBtn.addEventListener('click', checkPassword);
+
+    // ─── CONFETTI ────────────────────────────────────────────────────────
+    function launchConfetti() {
+      const emojis = ['\u2764\uFE0F', '\u2615', '\uD83D\uDC3E', '\u2B50', '\uD83C\uDF38', '\uD83C\uDF89', '\u2661', '\u2728'];
+      const colors = ['#F4C0D1', '#D4537E', '#D4AF37', '#6B2737', '#FFF8F0', '#FFE3EC'];
+
+      for (let i = 0; i < 140; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        const isEmoji = Math.random() > 0.5;
+        const size = 8 + Math.random() * 14;
+        piece.style.cssText = [
+          `left: ${Math.random() * 100}%`,
+          `top: ${-10 - Math.random() * 20}%`,
+          `font-size: ${isEmoji ? 16 + Math.random() * 10 + 'px' : size + 'px'}`,
+          `width: ${isEmoji ? 'auto' : size + 'px'}`,
+          `height: ${isEmoji ? 'auto' : size + 'px'}`,
+          `background: ${isEmoji ? 'transparent' : colors[Math.floor(Math.random() * colors.length)]}`,
+          `border-radius: ${Math.random() > 0.5 ? '50%' : '2px'}`,
+          `animation-delay: ${Math.random() * 2}s`,
+          `animation-duration: ${2 + Math.random() * 2}s`
+        ].join(';');
+        if (isEmoji) piece.textContent = content();
+        confettiContainer.appendChild(piece);
+      }
+
+      setTimeout(() => { confettiContainer.innerHTML = ''; }, 5000);
+    }
+
+    let confettiIdx = 0;
+    function content() {
+      const arr = ['\u2764\uFE0F', '\u2615', '\uD83D\uDC3E', '\u2728', '\u2661'];
+      return arr[(confettiIdx++) % arr.length];
+    }
+
+    // ─── COUNTDOWN ───────────────────────────────────────────────────────
+    let countdownInterval;
+
+    function initCountdown() {
+      updateCountdown();
+      countdownInterval = setInterval(updateCountdown, 1000);
+    }
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = DATE_TARGET - now;
+
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        document.getElementById('countdown-caption').textContent = 'the day is here! \u2728';
+        clearInterval(countdownInterval);
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+      document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(seconds).padStart(2, '0');
+
+      if (days === 0) {
+        document.getElementById('countdown-caption').textContent = 'it\'s tomorrow!! \u2728';
+      } else if (days <= 7) {
+        document.getElementById('countdown-caption').textContent = `just ${days} day${days > 1 ? 's' : ''} to go! \u2665\uFE0F`;
+      } else {
+        document.getElementById('countdown-caption').textContent = 'counting down to the big day';
+      }
+    }
+
+    // ─── HEAT WIDGET ─────────────────────────────────────────────────────
+    function initHeatWidget() {
+      const fill = document.getElementById('thermo-fill');
+      const bulb = document.getElementById('thermo-bulb');
+      const cat = document.getElementById('heat-cat');
+      const tempEl = document.getElementById('heat-temp');
+
+      let level;
+      if (TEMPERATURE < 25) level = 'cool';
+      else if (TEMPERATURE < 35) level = 'warm';
+      else if (TEMPERATURE < 40) level = 'hot';
+      else level = 'melt';
+
+      fill.className = 'thermo-fill level-' + level;
+      cat.className = 'heat-cat state-' + level;
+      tempEl.innerHTML = `today's forecast: <strong>${TEMPERATURE}°C</strong> &mdash; hydrate or die-drate`;
+
+      // Bulb color
+      const bulbColors = { cool: '#6BCB77', warm: '#FFD93D', hot: '#FF6B35', melt: '#E63946' };
+      bulb.style.background = bulbColors[level];
+    }
+
+    // ─── TIMELINE ────────────────────────────────────────────────────────
+    function initTimeline() {
+      const container = document.getElementById('timeline-stops');
+
+      ITINERARY.forEach((stop, idx) => {
+        const stopEl = document.createElement('div');
+        stopEl.className = 'timeline-stop';
+        const pawColor = idx === ITINERARY.length - 1 ? '#D4AF37' : '#D4537E';
+        stopEl.innerHTML = `
+          <div class="timeline-dot"><svg viewBox="0 0 22 22"><path d="M4,11 C4,8 6.5,5.5 9,7.5 C11.5,9.5 11.5,12 9,13.5 L9,15 L15,15 L15,13.5 C12.5,12 12.5,9.5 15,7.5 C17.5,5.5 20,8 20,11 C20,14 17.5,15.5 15,15.5 L9,15.5 C6.5,15.5 4,14 4,11Z" fill="${pawColor}"/><circle cx="7" cy="8" r="2" fill="${pawColor}"/><circle cx="17" cy="8" r="2" fill="${pawColor}"/><circle cx="12" cy="6.5" r="2" fill="${pawColor}"/></svg></div>
+          <div class="timeline-card" data-index="${idx}">
+            <div class="timeline-card-header">
+              <div class="icon">${stop.icon}</div>
+              <div class="info">
+                <div class="time">${stop.time}</div>
+                <h3>${stop.title}</h3>
+              </div>
+              <span class="expand-icon">\u25BC</span>
+            </div>
+            <div class="timeline-details">
+              <div class="timeline-details-inner">
+                <p>${stop.notes}</p>
+                <div class="timeline-actions">
+                  <a class="map-link" href="https://www.google.com/maps?q=${encodeURIComponent(stop.mapQuery)}" target="_blank" rel="noopener">
+                    \uD83D\uDCCD find on map
+                  </a>
+                  <div class="mood-btns">
+                    <button class="mood-btn" data-mood="love" aria-label="love it">\uD83D\uDE0D</button>
+                    <button class="mood-btn" data-mood="calm" aria-label="peaceful">\uD83D\uDE0C</button>
+                    <button class="mood-btn" data-mood="melt" aria-label="too hot">\uD83E\uDD75</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        container.appendChild(stopEl);
+
+        // Click to expand
+        const card = stopEl.querySelector('.timeline-card');
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.map-link') || e.target.closest('.mood-btn')) return;
+          card.classList.toggle('expanded');
+        });
+
+        // Mood buttons
+        const moodBtns = stopEl.querySelectorAll('.mood-btn');
+        moodBtns.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const parent = btn.closest('.mood-btns');
+            parent.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+          });
+        });
+      });
+    }
+
+    // ─── PACKING CHECKLIST ───────────────────────────────────────────────
+    function initChecklist() {
+      const container = document.getElementById('checklist');
+      const reward = document.getElementById('checklist-reward');
+
+      CHECKLIST_ITEMS.forEach((item) => {
+        const div = document.createElement('div');
+        div.className = 'checklist-item';
+        const id = 'chk-' + item.replace(/[^a-zA-Z0-9]/g, '');
+        div.innerHTML = `
+          <input type="checkbox" id="${id}" />
+          <label for="${id}">${item}</label>
+        `;
+        container.appendChild(div);
+
+        const checkbox = div.querySelector('input');
+        checkbox.addEventListener('change', () => {
+          div.classList.toggle('checked', checkbox.checked);
+          checkAllChecked();
+        });
+      });
+
+      function checkAllChecked() {
+        const boxes = container.querySelectorAll('input[type="checkbox"]');
+        const allDone = boxes.length > 0 && Array.from(boxes).every(cb => cb.checked);
+        reward.classList.toggle('visible', allDone);
+      }
+    }
+
+    // ─── MEMORY CAPSULE ──────────────────────────────────────────────────
+    function initMemoryCapsule() {
+      const note = document.getElementById('memory-note');
+      const photoInput = document.getElementById('memory-photo');
+      const photoPreview = document.getElementById('memory-photo-preview');
+      const photoImg = document.getElementById('memory-photo-img');
+      const saveBtn = document.getElementById('memory-save-btn');
+      const savedNote = document.getElementById('memory-saved-note');
+
+      try {
+        const savedText = localStorage.getItem('capsule_note');
+        if (savedText) note.value = savedText;
+      } catch (e) {}
+
+      photoInput.addEventListener('change', () => {
+        const file = photoInput.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          photoImg.src = e.target.result;
+          photoPreview.classList.add('visible');
+        };
+        reader.readAsDataURL(file);
+      });
+
+      saveBtn.addEventListener('click', () => {
+        try {
+          localStorage.setItem('capsule_note', note.value.trim());
+          savedNote.textContent = '\u2728 saved to the capsule! open anytime to revisit.';
+        } catch (e) {
+          savedNote.textContent = 'couldn\'t save — storage might be full or unavailable.';
+        }
+      });
+    }
+
+    console.log('\u2728 Tanvi\'s CP Sunday is ready!');
+    console.log('Target date:', DATE_TARGET.toLocaleDateString());
+    console.log('Temperature:', TEMPERATURE + '\u00B0C');
+  </script>
+</body>
+</html>
